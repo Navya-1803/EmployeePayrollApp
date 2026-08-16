@@ -2,11 +2,18 @@ package com.example.employeepayrollapp.controller;
 
 import com.example.employeepayrollapp.dto.EmployeeDTO;
 import com.example.employeepayrollapp.model.EmployeePayrollData;
+import com.example.employeepayrollapp.service.EmployeePayrollService;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/employeepayrollservice")
 public class EmployeePayrollController {
+
+    private final EmployeePayrollService employeePayrollService;
+
+    public EmployeePayrollController(EmployeePayrollService employeePayrollService){
+        this.employeePayrollService = employeePayrollService;
+    }
 
     @GetMapping("/")
     public String getEmployees(){
@@ -20,16 +27,12 @@ public class EmployeePayrollController {
 
     @PostMapping("/create")
     public EmployeePayrollData createEmployee(@RequestBody EmployeeDTO employeeDTO){
-
-        EmployeePayrollData employee = new EmployeePayrollData(employeeDTO.getName(), employeeDTO.getSalary());
-        return employee;
-
+        return employeePayrollService.createEmployee(employeeDTO);
     }
 
     @PutMapping("/update")
     public EmployeePayrollData updateEmployee(@RequestBody EmployeeDTO employeeDTO){
-        EmployeePayrollData employee = new EmployeePayrollData(employeeDTO.getName(), employeeDTO.getSalary());
-        return employee;
+        return  employeePayrollService.updateEmployee(employeeDTO);
     }
 
     @DeleteMapping("/delete/{id}")
