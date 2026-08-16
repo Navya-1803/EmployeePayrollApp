@@ -1,5 +1,7 @@
 package com.example.employeepayrollapp.controller;
 
+import com.example.employeepayrollapp.dto.EmployeeDTO;
+import com.example.employeepayrollapp.model.EmployeePayrollData;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -17,13 +19,17 @@ public class EmployeePayrollController {
     }
 
     @PostMapping("/create")
-    public String createEmployee(@RequestBody String employee){
-        return "POST Request Successful: " + employee;
+    public EmployeePayrollData createEmployee(@RequestBody EmployeeDTO employeeDTO){
+
+        EmployeePayrollData employee = new EmployeePayrollData(employeeDTO.getName(), employeeDTO.getSalary());
+        return employee;
+
     }
 
     @PutMapping("/update")
-    public String updateEmployee(@RequestBody String employee){
-        return "PUT Request Successful: " + employee;
+    public EmployeePayrollData updateEmployee(@RequestBody EmployeeDTO employeeDTO){
+        EmployeePayrollData employee = new EmployeePayrollData(employeeDTO.getName(), employeeDTO.getSalary());
+        return employee;
     }
 
     @DeleteMapping("/delete/{id}")
