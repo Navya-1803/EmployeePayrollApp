@@ -5,6 +5,8 @@ import com.example.employeepayrollapp.model.EmployeePayrollData;
 import com.example.employeepayrollapp.service.EmployeePayrollService;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/employeepayrollservice")
 public class EmployeePayrollController {
@@ -16,8 +18,8 @@ public class EmployeePayrollController {
     }
 
     @GetMapping("/")
-    public String getEmployees(){
-        return "GET Request Successful";
+    public List<EmployeePayrollData> getEmployees(){
+        return employeePayrollService.getAllEmployees();
     }
 
     @GetMapping("/get/{id}")
