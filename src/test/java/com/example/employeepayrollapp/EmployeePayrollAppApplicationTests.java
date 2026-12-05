@@ -1,3 +1,4 @@
+
 package com.example.employeepayrollapp;
 
 import org.junit.jupiter.api.Test;
@@ -8,6 +9,6 @@ class EmployeePayrollAppApplicationTests {
 
     @Test
     void contextLoads() {
+        // Verifies that the application context loads successfully.
     }
-
 }
